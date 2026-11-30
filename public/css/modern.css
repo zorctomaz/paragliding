@@ -232,6 +232,7 @@ body{max-width:none !important;padding:0 !important;font-size:16px !important}
 .synoptic-slider{accent-color:var(--blue)}
 .synoptic-viewer-label{color:var(--soft) !important;font-size:13px !important}
 .map-container{border:1px solid var(--line) !important;border-radius:12px;overflow:hidden}
+.topbar .brand-row .brand-icon{font-size:0 !important;background:url(../favicon.svg) center/cover no-repeat !important;border-radius:8px}
 /* ==== FOTRA AI neon plast (temna tema, gradient, sij, steklo) ==== */
 :root{
   color-scheme:dark;
@@ -286,3 +287,4 @@ input:not(.term-input),select,textarea{background:rgba(255,255,255,.04) !importa
 .links-list a{background:rgba(255,255,255,.04) !important;color:#c7d2fe !important}
 .verdict{background:color-mix(in srgb,currentColor 12%,transparent) !important}
 @media (prefers-reduced-motion:reduce){.card:hover,a.item:hover,button.item:hover,.btn-primary:hover{transform:none}}
+.titlebar .ascii-title::before{content:"" !important;background:url(favicon.svg) center/cover no-repeat !important;border-radius:8px}
