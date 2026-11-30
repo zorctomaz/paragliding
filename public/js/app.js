@@ -1111,7 +1111,7 @@ function niceGridStep(rawStep) {
   return niceFraction * Math.pow(10, exponent);
 }
 
-function buildLineChartSvg({ series, series2, width = 320, height = 130, color = '#2f5bff', color2 = '#ffaa00', unit = '', yLabelFormatter, showStats = false }) {
+function buildLineChartSvg({ series, series2, width = 320, height = 130, color = '#55ffff', color2 = '#ffaa00', unit = '', yLabelFormatter, showStats = false }) {
   const formatY = yLabelFormatter || ((v) => `${Math.round(v * 10) / 10}${unit}`);
   const padding = { top: 14, right: 8, bottom: 20, left: 34 };
   const innerW = width - padding.left - padding.right;
@@ -1162,8 +1162,8 @@ function buildLineChartSvg({ series, series2, width = 320, height = 130, color =
       const windowSize = Math.max(3, Math.round(series.length / 14));
       const trendPath = pathFor(movingAverageSeries(series, windowSize));
       statsSvg = `
-        <line x1="${padding.left}" y1="${avgY}" x2="${width - padding.right}" y2="${avgY}" stroke="#8a93a8" stroke-width="1.2" stroke-dasharray="6,4" />
-        <path d="${trendPath}" fill="none" stroke="#d99a00" stroke-width="1.5" stroke-dasharray="2,2" />
+        <line x1="${padding.left}" y1="${avgY}" x2="${width - padding.right}" y2="${avgY}" stroke="#aaaaaa" stroke-width="1.2" stroke-dasharray="6,4" />
+        <path d="${trendPath}" fill="none" stroke="#ffff55" stroke-width="1.5" stroke-dasharray="2,2" />
       `;
     }
   }
@@ -1176,8 +1176,8 @@ function buildLineChartSvg({ series, series2, width = 320, height = 130, color =
       const x = xAt(i);
       const anchor = x < padding.left + 15 ? 'start' : x > width - padding.right - 15 ? 'end' : 'middle';
       return `
-        <line x1="${x.toFixed(1)}" y1="${baselineY.toFixed(1)}" x2="${x.toFixed(1)}" y2="${(baselineY - 4).toFixed(1)}" stroke="#8a93a8" stroke-width="1" />
-        <text x="${x.toFixed(1)}" y="${height - 4}" font-size="11" fill="#2f5bff" text-anchor="${anchor}">${fmtTime(time)}</text>
+        <line x1="${x.toFixed(1)}" y1="${baselineY.toFixed(1)}" x2="${x.toFixed(1)}" y2="${(baselineY - 4).toFixed(1)}" stroke="#00aaaa" stroke-width="1" />
+        <text x="${x.toFixed(1)}" y="${height - 4}" font-size="11" fill="#55ffff" text-anchor="${anchor}">${fmtTime(time)}</text>
       `;
     })
     .join('');
@@ -1193,8 +1193,8 @@ function buildLineChartSvg({ series, series2, width = 320, height = 130, color =
     .map((v) => {
       const y = yAt(v);
       return `
-        <line x1="${padding.left}" y1="${y.toFixed(1)}" x2="${width - padding.right}" y2="${y.toFixed(1)}" stroke="#8a93a8" stroke-opacity="0.4" stroke-width="1" />
-        <text x="${(padding.left - 6).toFixed(1)}" y="${(y + 3.5).toFixed(1)}" font-size="10" fill="#2f5bff" text-anchor="end">${formatY(v)}</text>
+        <line x1="${padding.left}" y1="${y.toFixed(1)}" x2="${width - padding.right}" y2="${y.toFixed(1)}" stroke="#0077aa" stroke-opacity="0.4" stroke-width="1" />
+        <text x="${(padding.left - 6).toFixed(1)}" y="${(y + 3.5).toFixed(1)}" font-size="10" fill="#55ffff" text-anchor="end">${formatY(v)}</text>
       `;
     })
     .join('');
@@ -1243,7 +1243,7 @@ function buildDirectionArrowsSvg(series, width = 320, height = 28) {
       if (deg === undefined) return '';
       const travelDeg = (deg + 180) % 360;
       const cx = xAt(i).toFixed(1);
-      return `<text x="${cx}" y="${cy}" font-size="14" fill="#2f5bff" text-anchor="middle" transform="rotate(${travelDeg} ${cx} ${cy - 4})">↑</text>`;
+      return `<text x="${cx}" y="${cy}" font-size="14" fill="#55ffff" text-anchor="middle" transform="rotate(${travelDeg} ${cx} ${cy - 4})">↑</text>`;
     })
     .join('');
 
@@ -1299,14 +1299,14 @@ function renderHistoryCharts(history) {
   el.historyModalBody.innerHTML = `
     <div class="chart-block">
       <h4>${t('windChartTitle', unitLabel)}</h4>
-      ${buildLineChartSvg({ series: windSeries, series2: gustSeries, color: '#2f5bff', color2: '#ffaa00', showStats: true })}
+      ${buildLineChartSvg({ series: windSeries, series2: gustSeries, color: '#55ffff', color2: '#ffaa00', showStats: true })}
       ${buildDirectionArrowsSvg(dirSeries)}
       <p class="meta small">${t('arrowLegend')}</p>
       <div class="chart-legend">
-        <span><span class="swatch" style="background:#2f5bff"></span>${t('legendSpeed')}</span>
+        <span><span class="swatch" style="background:#55ffff"></span>${t('legendSpeed')}</span>
         <span><span class="swatch" style="background:#ffaa00"></span>${t('legendGust')}</span>
-        <span><span class="swatch" style="background:#8a93a8"></span>${t('legendAverage')}</span>
-        <span><span class="swatch" style="background:#d99a00"></span>${t('legendTrend')}</span>
+        <span><span class="swatch" style="background:#aaaaaa"></span>${t('legendAverage')}</span>
+        <span><span class="swatch" style="background:#ffff55"></span>${t('legendTrend')}</span>
       </div>
     </div>
     <div class="chart-block">
@@ -1314,8 +1314,8 @@ function renderHistoryCharts(history) {
       ${buildLineChartSvg({ series: tempSeries, color: '#ff5555', unit: '°', showStats: true })}
       <div class="chart-legend">
         <span><span class="swatch" style="background:#ff5555"></span>${t('legendTemp')}</span>
-        <span><span class="swatch" style="background:#8a93a8"></span>${t('legendAverage')}</span>
-        <span><span class="swatch" style="background:#d99a00"></span>${t('legendTrend')}</span>
+        <span><span class="swatch" style="background:#aaaaaa"></span>${t('legendAverage')}</span>
+        <span><span class="swatch" style="background:#ffff55"></span>${t('legendTrend')}</span>
       </div>
     </div>
     <p class="meta small">${t('lastMeasurements', m.length, hoursSpan)}</p>
