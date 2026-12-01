@@ -1,210 +1,210 @@
 {
-  "baseTime": "2026-11-30T12:00:00.000Z",
+  "baseTime": "2026-12-01T00:00:00.000Z",
   "frames": [
     {
       "stepHours": 0,
-      "url": "https://charts.ecmwf.int/content/20261130175623-6ae447b1094b0a581d0c60c58ad088eb46132376.png",
-      "validTime": "2026-11-30T12:00:00.000Z"
-    },
-    {
-      "stepHours": 6,
-      "url": "https://charts.ecmwf.int/content/20261130175758-de75c95bd3b35bd8d1be0268a813c2379dc85dac.png",
-      "validTime": "2026-11-30T18:00:00.000Z"
-    },
-    {
-      "stepHours": 12,
-      "url": "https://charts.ecmwf.int/content/20261130175926-71fd76f563cb7d5e5789630d0066ce0fb298db01.png",
+      "url": "https://charts.ecmwf.int/content/20261201060003-c39c007584cc162c0b707e6a4aec5264a960536c.png",
       "validTime": "2026-12-01T00:00:00.000Z"
     },
     {
-      "stepHours": 18,
-      "url": "https://charts.ecmwf.int/content/20261130180214-1225431c6b8c3157ecaa9f6eef55c92db2065328.png",
+      "stepHours": 6,
+      "url": "https://charts.ecmwf.int/content/20261201060718-50681f3c7cd73b3997d1320767c0e796cdd99d36.png",
       "validTime": "2026-12-01T06:00:00.000Z"
     },
     {
-      "stepHours": 24,
-      "url": "https://charts.ecmwf.int/content/20261130180331-15bace6f6a96010d080f62f2a9db022ec75f44cc.png",
+      "stepHours": 12,
+      "url": "https://charts.ecmwf.int/content/20261201060713-509d56c40ba9e8c7967b1289bc85430b1b55dcb2.png",
       "validTime": "2026-12-01T12:00:00.000Z"
     },
     {
-      "stepHours": 30,
-      "url": "https://charts.ecmwf.int/content/20261130180526-642b3686c419af4bec957cbabc6f7558335c7186.png",
+      "stepHours": 18,
+      "url": "https://charts.ecmwf.int/content/20261201055706-93fffd0298e5e301f960f405cd33a0d1a826e5bf.png",
       "validTime": "2026-12-01T18:00:00.000Z"
     },
     {
-      "stepHours": 36,
-      "url": "https://charts.ecmwf.int/content/20261130180611-0467d9ebb099a4c63c5ab93574c8f4e2d1229753.png",
+      "stepHours": 24,
+      "url": "https://charts.ecmwf.int/content/20261201060710-01d6dbdf17059a84f3a7e71f746f166e7ccccfde.png",
       "validTime": "2026-12-02T00:00:00.000Z"
     },
     {
-      "stepHours": 42,
-      "url": "https://charts.ecmwf.int/content/20261130180635-b93d1d90eed854b5b47742eaa8ba1bf8f22fdb3c.png",
+      "stepHours": 30,
+      "url": "https://charts.ecmwf.int/content/20261201061619-314a91a47e1f47bab61f7df25f64d3d75b5db1e6.png",
       "validTime": "2026-12-02T06:00:00.000Z"
     },
     {
-      "stepHours": 48,
-      "url": "https://charts.ecmwf.int/content/20261130180734-16d00fce52f4b666495284eccc9d7c325d3491bd.png",
+      "stepHours": 36,
+      "url": "https://charts.ecmwf.int/content/20261201061724-70b7078c533e7a21cdf7ca52d92b69b470fe859c.png",
       "validTime": "2026-12-02T12:00:00.000Z"
     },
     {
-      "stepHours": 54,
-      "url": "https://charts.ecmwf.int/content/20261201014737-05ba1f9b4883b85cfb5cca034f7ba42cf6aaefc1.png",
+      "stepHours": 42,
+      "url": "https://charts.ecmwf.int/content/20261201061825-1ea740a48ad9d9170a9f8690760d79adb91964f3.png",
       "validTime": "2026-12-02T18:00:00.000Z"
     },
     {
-      "stepHours": 60,
-      "url": "https://charts.ecmwf.int/content/20261130180710-e60f661bdf9061b510d3abb32899d647c1e018fd.png",
+      "stepHours": 48,
+      "url": "https://charts.ecmwf.int/content/20261201060710-40dc5437173e81c1a17a4ab321ae3af2b88d96e7.png",
       "validTime": "2026-12-03T00:00:00.000Z"
     },
     {
-      "stepHours": 66,
-      "url": "https://charts.ecmwf.int/content/20261201014751-810ed485f75db1b1b2ae2b32736a63444e1fb58c.png",
+      "stepHours": 54,
+      "url": "https://charts.ecmwf.int/content/20261201153747-b11ef691bdba6f6997767e266cf19e7996323090.png",
       "validTime": "2026-12-03T06:00:00.000Z"
     },
     {
-      "stepHours": 72,
-      "url": "https://charts.ecmwf.int/content/20261130220437-34637d46c3e0b70ae7921d79d73be6edc37fa05e.png",
+      "stepHours": 60,
+      "url": "https://charts.ecmwf.int/content/20261201125908-8d6dc1d18930c29efcdd8d73d8f63387f4c4a181.png",
       "validTime": "2026-12-03T12:00:00.000Z"
     },
     {
-      "stepHours": 78,
-      "url": "https://charts.ecmwf.int/content/20261201014806-c525e212b08c46318a32e7082cb218ae140027c6.png",
+      "stepHours": 66,
+      "url": "https://charts.ecmwf.int/content/20261201153802-529181072d09fffa5b51b521e46fd1b82e7d9f6b.png",
       "validTime": "2026-12-03T18:00:00.000Z"
     },
     {
-      "stepHours": 84,
-      "url": "https://charts.ecmwf.int/content/20261130191409-e32b6348c4fbe44f7834fb4e45019a01878c65fc.png",
+      "stepHours": 72,
+      "url": "https://charts.ecmwf.int/content/20261201060815-d2b8cc5f341b24a0929718e9ae6d592b1b60124c.png",
       "validTime": "2026-12-04T00:00:00.000Z"
     },
     {
-      "stepHours": 90,
-      "url": "https://charts.ecmwf.int/content/20261201014821-545f4868fd09257d9a4ee9ba03c6187b59b8318b.png",
+      "stepHours": 78,
+      "url": "https://charts.ecmwf.int/content/20261201094742-255c0bd60ae6714c7d32eaa0c3568c1d3b36aaba.png",
       "validTime": "2026-12-04T06:00:00.000Z"
     },
     {
-      "stepHours": 96,
-      "url": "https://charts.ecmwf.int/content/20261130213539-c1df85a4aea1c768f36f9c2a9aed11bf1d5af212.png",
+      "stepHours": 84,
+      "url": "https://charts.ecmwf.int/content/20261201125920-21b86cc290b98d0d54606737a90e94cb646848c7.png",
       "validTime": "2026-12-04T12:00:00.000Z"
     },
     {
-      "stepHours": 102,
-      "url": "https://charts.ecmwf.int/content/20261201014835-295d3e125ab39d803de11e457babbb016d5a873d.png",
+      "stepHours": 90,
+      "url": "https://charts.ecmwf.int/content/20261201153827-fbcf0ed3ab4244a876a071dbf43011470cea5a5e.png",
       "validTime": "2026-12-04T18:00:00.000Z"
     },
     {
-      "stepHours": 108,
-      "url": "https://charts.ecmwf.int/content/20261130191412-06e1067d11b11c0577b25814bccb4ed0eb4fa11e.png",
+      "stepHours": 96,
+      "url": "https://charts.ecmwf.int/content/20261201070715-d1af7801b3bc275c5076e171c4b42a1242da5de2.png",
       "validTime": "2026-12-05T00:00:00.000Z"
     },
     {
-      "stepHours": 114,
-      "url": "https://charts.ecmwf.int/content/20261201014850-4e7de99655199eed5a7dbf15a238e1ccef1e7203.png",
+      "stepHours": 102,
+      "url": "https://charts.ecmwf.int/content/20261201153841-87ee46c1b9fa6f476b63fe41144be13d541254b5.png",
       "validTime": "2026-12-05T06:00:00.000Z"
     },
     {
-      "stepHours": 120,
-      "url": "https://charts.ecmwf.int/content/20261201014859-dca05a78cafcdad0edf4060d2a9f8f459781c597.png",
+      "stepHours": 108,
+      "url": "https://charts.ecmwf.int/content/20261201153849-f6893f8a491a88842f4242da2e83fa9e738e0958.png",
       "validTime": "2026-12-05T12:00:00.000Z"
     },
     {
-      "stepHours": 126,
-      "url": "https://charts.ecmwf.int/content/20261201014908-958eb2892e23d160bee72aa1b875b7bc258aa557.png",
+      "stepHours": 114,
+      "url": "https://charts.ecmwf.int/content/20261201153858-57e143d60f98a01dfe97474d78644e4faf286876.png",
       "validTime": "2026-12-05T18:00:00.000Z"
     },
     {
-      "stepHours": 132,
-      "url": "https://charts.ecmwf.int/content/20261130191416-5c16f6c3686bea556f5c925e22ccef3ef7da9c75.png",
+      "stepHours": 120,
+      "url": "https://charts.ecmwf.int/content/20261201070712-a3aa94768f7cb85ee965dfa595ba3cd865d8aff0.png",
       "validTime": "2026-12-06T00:00:00.000Z"
     },
     {
-      "stepHours": 138,
-      "url": "https://charts.ecmwf.int/content/20261201014923-a249ef3d3b324d340041ca84e15b3388dee11b3d.png",
+      "stepHours": 126,
+      "url": "https://charts.ecmwf.int/content/20261201153913-378356fe63782c95ea1b608c2e5562773a4f7c38.png",
       "validTime": "2026-12-06T06:00:00.000Z"
     },
     {
-      "stepHours": 144,
-      "url": "https://charts.ecmwf.int/content/20261201014932-89af8dfac5cf56033f49368ffe1739f1b0446806.png",
+      "stepHours": 132,
+      "url": "https://charts.ecmwf.int/content/20261201153921-01d07369f6114c6403c2675bc52b8f463b3378e5.png",
       "validTime": "2026-12-06T12:00:00.000Z"
     },
     {
-      "stepHours": 150,
-      "url": "https://charts.ecmwf.int/content/20261201014940-3a660e916ffce0df3cb5ac73b2243908977a1ea3.png",
+      "stepHours": 138,
+      "url": "https://charts.ecmwf.int/content/20261201153929-7fd8f04553c70003d150116221103d7206762063.png",
       "validTime": "2026-12-06T18:00:00.000Z"
     },
     {
-      "stepHours": 156,
-      "url": "https://charts.ecmwf.int/content/20261130191419-3b8a7f519b4fbe0c3e2fa51b58777bde5eeafb34.png",
+      "stepHours": 144,
+      "url": "https://charts.ecmwf.int/content/20261201070720-97c26e141df96ae182633eb8bd479867c8ebca96.png",
       "validTime": "2026-12-07T00:00:00.000Z"
     },
     {
-      "stepHours": 162,
-      "url": "https://charts.ecmwf.int/content/20261201014955-55205dabc8b2dbc886bebe2495f39077e449de65.png",
+      "stepHours": 150,
+      "url": "https://charts.ecmwf.int/content/20261201153943-4d4d7ef52d5cc4cecd3f7cec170dfa9733eea6c9.png",
       "validTime": "2026-12-07T06:00:00.000Z"
     },
     {
-      "stepHours": 168,
-      "url": "https://charts.ecmwf.int/content/20261201015004-5fb73305c87bf63fd2fcc4736a30222f3fbb57ed.png",
+      "stepHours": 156,
+      "url": "https://charts.ecmwf.int/content/20261201153951-8302adbe34b2f520f7eafb3287b8f02118c125d2.png",
       "validTime": "2026-12-07T12:00:00.000Z"
     },
     {
-      "stepHours": 174,
-      "url": "https://charts.ecmwf.int/content/20261130185100-5136744957ccdcaf44bbfe6ec8984e82d39b2248.png",
+      "stepHours": 162,
+      "url": "https://charts.ecmwf.int/content/20261201153959-6b83ddcf14fa07ae561b7c056ce524ed6367bf58.png",
       "validTime": "2026-12-07T18:00:00.000Z"
     },
     {
-      "stepHours": 180,
-      "url": "https://charts.ecmwf.int/content/20261130191423-4b0723490352f6f63138b8968a8fef5d1fa6d7a7.png",
+      "stepHours": 168,
+      "url": "https://charts.ecmwf.int/content/20261201070723-b226edb588e583385ea556e58286399e9a109e4c.png",
       "validTime": "2026-12-08T00:00:00.000Z"
     },
     {
-      "stepHours": 186,
-      "url": "https://charts.ecmwf.int/content/20261201015025-785b48d303af046a8e1cfc9cfb30b98b9bf9db36.png",
+      "stepHours": 174,
+      "url": "https://charts.ecmwf.int/content/20261201154013-0684491a6d597e4ae47d5022e550ab8eb3e1a0e0.png",
       "validTime": "2026-12-08T06:00:00.000Z"
     },
     {
-      "stepHours": 192,
-      "url": "https://charts.ecmwf.int/content/20261201015034-95ee56dee60f4efb520cd674b943318199a2b6ba.png",
+      "stepHours": 180,
+      "url": "https://charts.ecmwf.int/content/20261201154022-6e9777390486cf4488d7fbe778f9844bbc4a32e4.png",
       "validTime": "2026-12-08T12:00:00.000Z"
     },
     {
-      "stepHours": 198,
-      "url": "https://charts.ecmwf.int/content/20261201015043-49dd5b8737a98e8c1bb69dd0327ddc905f2443b0.png",
+      "stepHours": 186,
+      "url": "https://charts.ecmwf.int/content/20261201154030-757cb23362372d287b923402f34f97d13aa5fc55.png",
       "validTime": "2026-12-08T18:00:00.000Z"
     },
     {
-      "stepHours": 204,
-      "url": "https://charts.ecmwf.int/content/20261130191426-fd7fe0f58450fb848444c5640818407f2e89123d.png",
+      "stepHours": 192,
+      "url": "https://charts.ecmwf.int/content/20261201070727-0e09a3137c8e4478d7c65c8a31631b1510deb22d.png",
       "validTime": "2026-12-09T00:00:00.000Z"
     },
     {
-      "stepHours": 210,
-      "url": "https://charts.ecmwf.int/content/20261201015058-e72eeb0cda5298892d871d070e0f4f04c7a889f6.png",
+      "stepHours": 198,
+      "url": "https://charts.ecmwf.int/content/20261201154044-8a2275134fc87cd156765a8e4e2d825f120ebf9a.png",
       "validTime": "2026-12-09T06:00:00.000Z"
     },
     {
-      "stepHours": 216,
-      "url": "https://charts.ecmwf.int/content/20261201015106-aed6be5e1958d65817a7267db51ef691f6696f4d.png",
+      "stepHours": 204,
+      "url": "https://charts.ecmwf.int/content/20261201154052-f6399d7283a6a789308ac6a6aa17bc04146eef32.png",
       "validTime": "2026-12-09T12:00:00.000Z"
     },
     {
-      "stepHours": 222,
-      "url": "https://charts.ecmwf.int/content/20261201015115-c8622959f7b748cafe6828d90255fecee37a7984.png",
+      "stepHours": 210,
+      "url": "https://charts.ecmwf.int/content/20261201154101-61965d7081746c26bbdbc913622b8bc0f6c2a2e0.png",
       "validTime": "2026-12-09T18:00:00.000Z"
     },
     {
-      "stepHours": 228,
-      "url": "https://charts.ecmwf.int/content/20261130191430-3b658a545e07f3f0eb433812c9d3953a33f8b3c0.png",
+      "stepHours": 216,
+      "url": "https://charts.ecmwf.int/content/20261201070730-ae1af1930f684d32d8e8c0f6a5e7ce98badcc362.png",
       "validTime": "2026-12-10T00:00:00.000Z"
     },
     {
-      "stepHours": 234,
-      "url": "https://charts.ecmwf.int/content/20261130213545-d204e93be5a9a2ced84f186beee7dd1bf4bd866d.png",
+      "stepHours": 222,
+      "url": "https://charts.ecmwf.int/content/20261201154115-0b44e00d145513275b9ee457e11481dc090b9227.png",
       "validTime": "2026-12-10T06:00:00.000Z"
     },
     {
-      "stepHours": 240,
-      "url": "https://charts.ecmwf.int/content/20261130213553-1b4525b26411c166e6e6eaf81d35ee5f1bca667e.png",
+      "stepHours": 228,
+      "url": "https://charts.ecmwf.int/content/20261201154124-72f514706ef97d0f016370b465d2b29fa21b3705.png",
       "validTime": "2026-12-10T12:00:00.000Z"
+    },
+    {
+      "stepHours": 234,
+      "url": "https://charts.ecmwf.int/content/20261201154133-4ddecb72e8e206dcd84256d0b397492db208c0cb.png",
+      "validTime": "2026-12-10T18:00:00.000Z"
+    },
+    {
+      "stepHours": 240,
+      "url": "https://charts.ecmwf.int/content/20261201070734-2a565a278445fdec184c6ee6cfe347daaf3831f2.png",
+      "validTime": "2026-12-11T00:00:00.000Z"
     }
   ]
 }
