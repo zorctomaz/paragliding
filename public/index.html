@@ -21,20 +21,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap" />
-  <link rel="stylesheet" href="css/style.css?v=fc081ae" />
+  <link rel="stylesheet" href="css/style.css?v=enotno1" />
 </head>
 <body>
 <div class="screen">
-  <header class="topbar">
-    <div class="brand-row">
-      <span class="brand-icon" aria-hidden="true">🪂</span>
-    </div>
-    <div class="brand-tagline">🇸🇮 Made in Slovenia for Slovenia</div>
+  <header class="topbar titlebar">
+    <p class="ascii-title">PARAGLIDING</p>
+    <p class="sub" data-i18n="brandSub">VREMENSKA NAPOVED ZA JADRALNO PADALSTVO</p>
     <div class="titlebar-controls">
-      <div class="unit-toggle" role="group" data-i18n-aria="unitGroup" aria-label="Enota">
-        <button id="unitMsBtn" class="unit-btn" type="button" aria-pressed="false">M/S</button>
-        <button id="unitKmhBtn" class="unit-btn" type="button" aria-pressed="true">KM/H</button>
-      </div>
       <div class="icon-links">
         <a id="homeBtn" href="https://fotra.net/" class="home-btn" aria-label="fotra.net" title="fotra.net">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-5h4v5h4a1 1 0 0 0 1-1v-9"/></svg>
@@ -49,6 +43,14 @@
       </div>
     </div>
   </header>
+
+  <div class="unit-row">
+    <div class="unit-toggle" role="group" data-i18n-aria="unitGroup" aria-label="Enota">
+        <button id="unitMsBtn" class="unit-btn" type="button" aria-pressed="false">M/S</button>
+        <button id="unitKmhBtn" class="unit-btn" type="button" aria-pressed="true">KM/H</button>
+      </div>
+    <span class="brand-tagline">🇸🇮 Made in Slovenia for Slovenia</span>
+  </div>
 
   <div id="nightBanner" class="night-banner" hidden role="button" tabindex="0"></div>
 
@@ -160,6 +162,6 @@
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="js/app.js?v=fc081ae"></script>
+  <script src="js/app.js?v=enotno1"></script>
 </body>
 </html>
