@@ -44,6 +44,7 @@ function loadStoredLang() {
 
 const TRANSLATIONS = {
   sl: {
+    brandSub: 'VREMENSKA NAPOVED ZA JADRALNO PADALSTVO',
     locateBtn: '📍 Uporabi mojo lokacijo',
     mapPickerBtn: '🗺️ Izberi na zemljevidu',
     clickForDetailsChart: 'Klikni za podrobnosti in graf ↗',
@@ -156,6 +157,7 @@ const TRANSLATIONS = {
     nightBannerOverride: '🔦 Zatemnitev začasno izklopljena – ponoči se uradno (VFR, dnevno letenje) še vedno ne sme leteti. Tapni tukaj za ponovno zatemnitev.',
   },
   en: {
+    brandSub: 'PARAGLIDING WEATHER FORECAST',
     locateBtn: '📍 Use my location',
     mapPickerBtn: '🗺️ Choose on map',
     clickForDetailsChart: 'Click for details and chart ↗',
