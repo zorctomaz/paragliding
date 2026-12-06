@@ -802,8 +802,8 @@ body:not(.is-night) #appContent {
    ime podstrani, kratek opis, pod njim home, e-pošta in SI/EN; razmejna črta
    od levega do desnega roba okvirja; vsebina v stolpcu do 900 px.
    ========================================================================== */
-body{ max-width:none; margin:0; padding:clamp(6px,1.5vw,14px); min-height:100svh; }
-.screen{ border:6px double var(--cyan); min-height:calc(100svh - 2*clamp(6px,1.5vw,14px)); padding:clamp(1rem,4vw,1.8rem) clamp(1rem,4vw,2.2rem) 2rem; }
+body{ max-width:none; margin:0; padding:0; min-height:100svh; }
+.screen{ border:6px double var(--cyan); min-height:100svh; padding:clamp(1rem,4vw,1.8rem) clamp(1rem,4vw,2.2rem) 2rem; }
 .screen > *:not(.titlebar){ max-width:900px; margin-left:auto; margin-right:auto; }
 .topbar.titlebar{ display:block; text-align:center; gap:0; border-bottom:2px solid var(--cyan-dim); padding:0 clamp(1rem,4vw,2.2rem) 18px; margin:0 calc(-1 * clamp(1rem,4vw,2.2rem)) 1.4rem; }
 .titlebar .ascii-title{ font-size:clamp(2.2rem,9vw,3.2rem); line-height:1; letter-spacing:.12em; color:var(--yellow); text-shadow:0 0 6px rgba(255,255,85,0.5); margin:0 0 .35rem; }
