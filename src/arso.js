@@ -73,6 +73,39 @@ function normalizeTimelineEntry(entry) {
 }
 
 /**
+ * Dnevni povzetek ARSO (forecast24h): to so NATANKO tiste vrednosti, ki jih
+ * ARSO prikaže v dnevnem pregledu na vreme.arso.gov.si/napoved/<kraj>/graf
+ * (najnižja/najvišja dnevna temperatura tnsyn/txsyn, veter, vlaga).
+ * Dnevnih min/maks NE računamo iz 3-urnih točk (00, 03, ... 21h), ker te
+ * zgrešijo dejanski jutranji minimum in popoldanski maksimum - zato so se
+ * številke prej razlikovale od ARSO.
+ */
+function extractDaily(data) {
+  const byDate = {};
+  const features = data && data.forecast24h && Array.isArray(data.forecast24h.features)
+    ? data.forecast24h.features
+    : [];
+  const props = features[0] && features[0].properties;
+  const days = (props && Array.isArray(props.days)) ? props.days : [];
+  for (const day of days) {
+    const entry = Array.isArray(day.timeline) && day.timeline[0];
+    if (!day.date || !entry) continue;
+    byDate[day.date] = {
+      tMinC: toNumber(entry.tnsyn),
+      tMaxC: toNumber(entry.txsyn),
+      windSpeedKmh: toNumber(entry.ff_val),
+      windDirection: entry.dd_shortText || null,
+      windText: entry.ff_shortText || null,
+      relativeHumidity: toNumber(entry.rh),
+      cloudCover: entry.clouds_shortText || null,
+      weatherText: entry.clouds_shortText_wwsyn_shortText || null,
+      precipitationMm: toNumber(entry.tp_24h_acc),
+    };
+  }
+  return byDate;
+}
+
+/**
  * Pridobi napoved za poimenovano ARSO lokacijo (npr. "Bovec", "Ajdovščina").
  * Imena krajev v URL-ju kodiramo, presledki postanejo "+".
  */
@@ -81,7 +114,8 @@ async function fetchArsoForecast(locationName) {
   const result = await fetchJsonCached(url, { ttlMs: 10 * 60 * 1000, timeoutMs: 8000 });
 
   const rawDays = extractDays(result.data);
-  const days = rawDays
+  const dailyByDate = extractDaily(result.data);
+  const days3h = rawDays
     .map((day) => {
       const timeline = Array.isArray(day.timeline)
         ? day.timeline
@@ -95,7 +129,18 @@ async function fetchArsoForecast(locationName) {
         timeline: timeline.map(normalizeTimelineEntry),
       };
     })
-    .filter((d) => d.timeline.length > 0);
+    .filter((d) => d.date && d.timeline.length > 0);
+
+  // Združi 3-urno napoved (za termiko/XC oceno) z dnevnim ARSO povzetkom
+  // (za prikaz temperature, vetra in vlage) - dnevi, ki jih ARSO pokriva le
+  // z dnevno napovedjo (dlje kot ~6 dni), dobijo prazen timeline.
+  const byDate = new Map(days3h.map((d) => [d.date, d]));
+  for (const date of Object.keys(dailyByDate)) {
+    if (!byDate.has(date)) byDate.set(date, { date, sunrise: null, sunset: null, timeline: [] });
+  }
+  const days = [...byDate.values()]
+    .map((d) => ({ ...d, daily: dailyByDate[d.date] || null }))
+    .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
 
   return {
     ok: days.length > 0,
@@ -107,4 +152,4 @@ async function fetchArsoForecast(locationName) {
   };
 }
 
-module.exports = { fetchArsoForecast };
+module.exports = { fetchArsoForecast, extractDaily };

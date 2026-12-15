@@ -362,6 +362,7 @@ function buildGenericLocationForecast(arsoResult, locationMeta) {
     const timeline = day.timeline.map((entry) => summarizeTimelineEntry(entry, genericSite));
     return {
       date: day.date,
+      daily: day.daily || null,
       timeline,
       thermalWindow: estimateThermalWindow({ timeline }),
     };
@@ -414,6 +415,7 @@ function buildParaglidingSummary({ site, distanceKm, arsoResult, opendataResult,
     const timeline = day.timeline.map((entry) => summarizeTimelineEntry(entry, siteForAlignment));
     return {
       date: day.date,
+      daily: day.daily || null,
       timeline,
       thermalWindow: estimateThermalWindow({ timeline }),
     };

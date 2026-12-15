@@ -62,6 +62,7 @@ const TRANSLATIONS = {
     colDay: 'Dan',
     colTemp: 'Temp.',
     colWind: 'Veter',
+    colHumidity: 'Vlaga',
     colThermal: 'Termika',
     weatherRain: 'Dež',
     weatherCloudy: 'Oblačno',
@@ -175,6 +176,7 @@ const TRANSLATIONS = {
     colDay: 'Day',
     colTemp: 'Temp.',
     colWind: 'Wind',
+    colHumidity: 'Humidity',
     colThermal: 'Thermal',
     weatherRain: 'Rain',
     weatherCloudy: 'Cloudy',
@@ -764,7 +766,8 @@ function formatDayLabel(dateStr) {
  * povzetek) in je datum odveč/preveč gnečen. */
 function formatDayNameOnly(dateStr) {
   if (!dateStr) return '';
-  const d = new Date(dateStr);
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr));
+  const d = m ? new Date(+m[1], +m[2] - 1, +m[3], 12) : new Date(dateStr);
   if (Number.isNaN(d.getTime())) return dateStr;
   return d.toLocaleDateString(dateLocale(), { weekday: 'short' });
 }
@@ -787,6 +790,18 @@ function isOvercastText(cloudCoverText) {
  * Vrne null, če ni dovolj podatkov (ne prikažemo napačne ocene).
  */
 function dayWeatherIcon(day) {
+  if (day.daily) {
+    const d = day.daily;
+    const text = `${d.weatherText || ''} ${d.cloudCover || ''}`.toLowerCase();
+    if ((d.precipitationMm != null && d.precipitationMm > 1) || /dež|plohe|nevihte|sneg/.test(text)) {
+      return { icon: '🌧️', label: t('weatherRain') };
+    }
+    if (d.cloudCover) {
+      return isOvercastText(d.cloudCover) || /^oblačno/.test(d.cloudCover.toLowerCase())
+        ? { icon: '☁️', label: t('weatherCloudy') }
+        : { icon: '☀️', label: t('weatherSunny') };
+    }
+  }
   const entries = day.timeline || [];
   const anyRain = entries.some((e) => e.precipitationMm !== null && e.precipitationMm !== undefined && e.precipitationMm > 1);
   if (anyRain) return { icon: '🌧️', label: t('weatherRain') };
@@ -1686,7 +1701,21 @@ function renderCurrent(data) {
   el.siteMeta.textContent = regionText;
 
   const sk = data.skytech;
-  const firstEntry = data.forecast[0] && data.forecast[0].timeline[0];
+  // Vnos ARSO napovedi, ki je najbližje trenutnemu času (statični podatki
+  // so lahko stari nekaj ur - prvi vnos bi bil takrat že pretekel).
+  let firstEntry = null;
+  {
+    const nowMs = Date.now();
+    let best = Infinity;
+    for (const day of data.forecast || []) {
+      for (const e of day.timeline || []) {
+        const ms = e.time ? new Date(e.time).getTime() : NaN;
+        const diff = Number.isFinite(ms) ? Math.abs(ms - nowMs) : Infinity;
+        if (diff < best) { best = diff; firstEntry = e; }
+      }
+    }
+    if (!firstEntry) firstEntry = data.forecast[0] && data.forecast[0].timeline[0];
+  }
   const useLive = sk && sk.hasMeasurement && (data.stationMode || !data.myLocationMode);
   const windSpeed = useLive ? sk.windSpeedKmh : firstEntry ? firstEntry.windSpeedKmh : null;
   const windGust = useLive ? sk.windGustKmh : firstEntry ? firstEntry.windGustKmh : null;
@@ -1766,35 +1795,128 @@ function renderNearby(data) {
   el.nearbyBlock.hidden = false;
 }
 
+/** Današnji datum (YYYY-MM-DD) po slovenskem času - ARSO dneve označuje
+ * po lokalnem (Europe/Ljubljana) koledarju. */
+function todayLjubljana() {
+  try {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Ljubljana', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  } catch (_) {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+}
+
+/** Odstrani pretekle dneve (statični podatki se gradijo v GitHub Actions in
+ * so lahko stari več ur - takrat bi se sicer prikazal še včerajšnji dan). */
+function dropPastDays(days) {
+  const today = todayLjubljana();
+  return (days || []).filter((d) => !d.date || String(d.date).slice(0, 10) >= today);
+}
+
+/** Enako kot extractDaily() v src/arso.js: dnevni povzetek ARSO
+ * (forecast24h) - to so vrednosti, ki jih kaže vreme.arso.gov.si. */
+function extractArsoDaily(raw) {
+  const byDate = {};
+  const features = raw && raw.forecast24h && Array.isArray(raw.forecast24h.features) ? raw.forecast24h.features : [];
+  const props = features[0] && features[0].properties;
+  for (const day of (props && props.days) || []) {
+    const e = Array.isArray(day.timeline) && day.timeline[0];
+    if (!day.date || !e) continue;
+    const num = (v) => {
+      const n = typeof v === 'string' ? parseFloat(v.replace(',', '.')) : v;
+      return Number.isFinite(n) ? n : null;
+    };
+    byDate[day.date] = {
+      tMinC: num(e.tnsyn),
+      tMaxC: num(e.txsyn),
+      windSpeedKmh: num(e.ff_val),
+      windDirection: e.dd_shortText || null,
+      windText: e.ff_shortText || null,
+      relativeHumidity: num(e.rh),
+      cloudCover: e.clouds_shortText || null,
+      weatherText: e.clouds_shortText_wwsyn_shortText || null,
+      precipitationMm: num(e.tp_24h_acc),
+    };
+  }
+  return byDate;
+}
+
+/**
+ * Statični podatki se osvežujejo z GitHub Actions, ki "urni" cron v praksi
+ * zažene le na vsakih ~8-12 ur - zato dnevne vrednosti (temp., veter, vlaga)
+ * ob odprtju strani še enkrat preberemo neposredno iz ARSO API-ja, da so
+ * ENAKE kot na vreme.arso.gov.si. Če klic ne uspe, ostanejo zgrajeni podatki.
+ */
+async function refreshArsoDailyLive(data) {
+  const name = data.myLocationMode ? data.arsoLocationName : (data.site && data.site.arsoLocation);
+  if (!name) return;
+  let raw;
+  try {
+    const res = await fetch(`https://vreme.arso.gov.si/api/1.0/location/?location=${encodeURIComponent(name)}`, { cache: 'no-store' });
+    if (!res.ok) return;
+    raw = await res.json();
+  } catch (_) {
+    return;
+  }
+  const daily = extractArsoDaily(raw);
+  const dates = Object.keys(daily);
+  if (dates.length === 0 || state.lastData !== data) return;
+  const byDate = new Map((data.forecast || []).map((d) => [d.date, d]));
+  for (const date of dates) {
+    if (byDate.has(date)) byDate.get(date).daily = daily[date];
+    else byDate.set(date, { date, daily: daily[date], timeline: [], thermalWindow: null });
+  }
+  data.forecast = dropPastDays([...byDate.values()].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0)));
+  renderForecast(data);
+}
+
 function renderForecast(data) {
-  if (!data.forecast || data.forecast.length === 0) {
+  const days = dropPastDays(data.forecast);
+  if (days.length === 0) {
     el.forecastBlock.hidden = true;
     return;
   }
   const arsoSourceName = data.myLocationMode ? data.arsoLocationName : (data.site && data.site.arsoLocation);
   el.forecastMeta.textContent = arsoSourceName ? t('windForecastSource', arsoSourceName) : '';
-  el.forecastBody.innerHTML = data.forecast
+  el.forecastBody.innerHTML = days
     .map((day) => {
-      const temps = day.timeline.map((e) => e.temperatureC).filter((t) => t !== null && t !== undefined);
+      const daily = day.daily || null;
       const weather = dayWeatherIcon(day);
       const xc = day.thermalWindow && day.thermalWindow.xc;
-      // Smer vetra ob najmočnejšem vetru čez dan - reprezentativna smer,
-      // saj se čez dan lahko spreminja (glej WIND_ARROW_BY_SI_DIRECTION).
-      let windPeak = null;
-      for (const e of day.timeline) {
-        if (e.windSpeedKmh == null) continue;
-        if (!windPeak || e.windSpeedKmh > windPeak.windSpeedKmh) windPeak = e;
+      let tMin = null;
+      let tMax = null;
+      let windText = '—';
+      let rhText = '—';
+      if (daily) {
+        // Uradni ARSO dnevni povzetek - enake številke kot na vreme.arso.gov.si.
+        tMin = daily.tMinC != null ? Math.round(daily.tMinC) : null;
+        tMax = daily.tMaxC != null ? Math.round(daily.tMaxC) : null;
+        if (daily.windSpeedKmh != null) {
+          windText = formatWind(daily.windSpeedKmh) + (daily.windDirection ? ' ' + windArrow(daily.windDirection) : '');
+        }
+        if (daily.relativeHumidity != null) rhText = Math.round(daily.relativeHumidity) + ' %';
+      } else {
+        // Rezerva za stare podatke brez dnevnega povzetka.
+        const temps = day.timeline.map((e) => e.temperatureC).filter((v) => v !== null && v !== undefined);
+        tMin = temps.length ? Math.round(Math.min(...temps)) : null;
+        tMax = temps.length ? Math.round(Math.max(...temps)) : null;
+        let windPeak = null;
+        for (const e of day.timeline) {
+          if (e.windSpeedKmh == null) continue;
+          if (!windPeak || e.windSpeedKmh > windPeak.windSpeedKmh) windPeak = e;
+        }
+        if (windPeak) {
+          windText = t('windUpTo', formatWind(windPeak.windSpeedKmh), windPeak.windDirection ? ' ' + windArrow(windPeak.windDirection) : '');
+        }
+        const rhs = day.timeline.map((e) => e.relativeHumidity).filter((v) => v !== null && v !== undefined);
+        if (rhs.length) rhText = Math.round(rhs.reduce((a, b) => a + b, 0) / rhs.length) + ' %';
       }
-      const tMin = temps.length ? Math.round(Math.min(...temps)) : null;
-      const tMax = temps.length ? Math.round(Math.max(...temps)) : null;
-      const windText = windPeak
-        ? t('windUpTo', formatWind(windPeak.windSpeedKmh), windPeak.windDirection ? ' ' + windArrow(windPeak.windDirection) : '')
-        : '—';
       return `
         <tr>
           <td>${formatDayNameOnly(day.date)}${weather ? `<br><span class="day-weather-icon" title="${weather.label}">${weather.icon}</span>` : ''}</td>
-          <td>${tMin !== null ? tMin + '–' + tMax + '°C' : '—'}</td>
+          <td>${tMin !== null && tMax !== null ? tMin + '–' + tMax + '°C' : '—'}</td>
           <td>${windText}</td>
+          <td>${rhText}</td>
           <td>${xc ? `<span class="${pillClass(xc.color)}">${translateRatingLabel(xc.label)}</span>` : '—'}</td>
         </tr>
       `;
@@ -1913,6 +2035,7 @@ function renderFooterMeta(data) {
 }
 
 function renderAll(data) {
+  data.forecast = dropPastDays(data.forecast);
   state.lastData = data;
   renderWindAloft(data);
   renderCurrent(data);
@@ -1925,6 +2048,7 @@ function renderAll(data) {
   el.disclaimerBox.textContent = data.disclaimer;
   el.disclaimerBox.hidden = false;
   updateNightMode();
+  refreshArsoDailyLive(data);
 }
 
 async function loadWeatherForSite(siteId) {
