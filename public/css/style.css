@@ -443,7 +443,7 @@ body:not(.is-night) #appContent {
   .day-table th:nth-child(3), .day-table td:nth-child(3) { width: 21%; }
   .day-table th:nth-child(4), .day-table td:nth-child(4) { width: 15%; }
   .day-table th:nth-child(5), .day-table td:nth-child(5) { width: 29%; }
-  .day-table td:nth-child(2), .day-table td:nth-child(4) { white-space: nowrap; }
+  .day-table td:nth-child(4) { white-space: nowrap; }
   .day-table td:nth-child(5) .verdict, .day-table td:nth-child(5) [class*="pill"] { font-size: 0.72rem; padding: 2px 3px; hyphens: auto; }
 }
 
