@@ -135,6 +135,7 @@ const TRANSLATIONS = {
     regionMaxClimb: (region) => `Regija: ${region} · max. hitrost dviganj`,
     windForecastSource: (name) => `Vir: ARSO napoved za ${name}`,
     windUpTo: (wind, arrow) => `do ${wind}${arrow}`,
+    tempRange: (min, max) => `${min}\u00a0do ${max}\u00a0°C`,
     linkArsoForecast: 'ARSO napoved (graf)',
     linkArsoAviation: 'ARSO letalsko vreme',
     linkArsoRadar: 'ARSO radar padavin',
@@ -249,6 +250,7 @@ const TRANSLATIONS = {
     regionMaxClimb: (region) => `Region: ${region} · max. climb rate`,
     windForecastSource: (name) => `Source: ARSO forecast for ${name}`,
     windUpTo: (wind, arrow) => `up to ${wind}${arrow}`,
+    tempRange: (min, max) => `${min}\u00a0to ${max}\u00a0°C`,
     linkArsoForecast: 'ARSO forecast (chart)',
     linkArsoAviation: 'ARSO aviation weather',
     linkArsoRadar: 'ARSO precipitation radar',
@@ -1870,6 +1872,12 @@ async function refreshArsoDailyLive(data) {
   renderForecast(data);
 }
 
+/** Temperatura s pravim znakom minus (U+2212), da je razpon »−1 do 7«
+ * nedvoumen in se ne bere kot »−1 do −7«. */
+function formatTempSigned(v) {
+  return v < 0 ? '\u2212' + Math.abs(v) : String(v);
+}
+
 function renderForecast(data) {
   const days = dropPastDays(data.forecast);
   if (days.length === 0) {
@@ -1914,7 +1922,7 @@ function renderForecast(data) {
       return `
         <tr>
           <td>${formatDayNameOnly(day.date)}${weather ? `<br><span class="day-weather-icon" title="${weather.label}">${weather.icon}</span>` : ''}</td>
-          <td>${tMin !== null && tMax !== null ? tMin + '–' + tMax + '°C' : '—'}</td>
+          <td>${tMin !== null && tMax !== null ? t('tempRange', formatTempSigned(tMin), formatTempSigned(tMax)) : '—'}</td>
           <td>${windText}</td>
           <td>${rhText}</td>
           <td>${xc ? `<span class="${pillClass(xc.color)}">${translateRatingLabel(xc.label)}</span>` : '—'}</td>
