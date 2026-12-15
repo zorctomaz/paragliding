@@ -413,10 +413,11 @@ body:not(.is-night) #appContent {
   font-size: 1.05rem;
 }
 
-.day-table th:nth-child(1), .day-table td:nth-child(1) { width: 20%; }
-.day-table th:nth-child(2), .day-table td:nth-child(2) { width: 20%; }
-.day-table th:nth-child(3), .day-table td:nth-child(3) { width: 26%; }
-.day-table th:nth-child(4), .day-table td:nth-child(4) { width: 34%; }
+.day-table th:nth-child(1), .day-table td:nth-child(1) { width: 15%; }
+.day-table th:nth-child(2), .day-table td:nth-child(2) { width: 18%; }
+.day-table th:nth-child(3), .day-table td:nth-child(3) { width: 22%; }
+.day-table th:nth-child(4), .day-table td:nth-child(4) { width: 15%; }
+.day-table th:nth-child(5), .day-table td:nth-child(5) { width: 30%; }
 
 .day-table th,
 .day-table td {
@@ -427,8 +428,23 @@ body:not(.is-night) #appContent {
 
 /* Samo stolpec TERMIKA (daljše, lahko vezane besede v .verdict pillu)
    sme lomiti sredi besede - ostali stolpci naj raje lomijo med besedami. */
-.day-table td:nth-child(4) {
+.day-table td:nth-child(5) {
   overflow-wrap: break-word;
+}
+
+/* Na ozkih zaslonih (telefon) je 5 stolpcev tesno - manjša pisava,
+   ožji odmiki in brez lomljenja temperature/vlage. */
+@media (max-width: 560px) {
+  .day-table { font-size: 0.82rem; }
+  .day-table thead th { font-size: 0.68rem; letter-spacing: 0; }
+  .day-table th, .day-table td { padding: 6px 2px; }
+  .day-table th:nth-child(1), .day-table td:nth-child(1) { width: 13%; }
+  .day-table th:nth-child(2), .day-table td:nth-child(2) { width: 22%; }
+  .day-table th:nth-child(3), .day-table td:nth-child(3) { width: 21%; }
+  .day-table th:nth-child(4), .day-table td:nth-child(4) { width: 15%; }
+  .day-table th:nth-child(5), .day-table td:nth-child(5) { width: 29%; }
+  .day-table td:nth-child(2), .day-table td:nth-child(4) { white-space: nowrap; }
+  .day-table td:nth-child(5) .verdict, .day-table td:nth-child(5) [class*="pill"] { font-size: 0.72rem; padding: 2px 3px; hyphens: auto; }
 }
 
 .day-weather-icon {
